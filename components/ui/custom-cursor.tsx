@@ -18,6 +18,9 @@ const TEXT_INPUT =
 
 const RING = 36;
 const DOT = 8;
+// Claude orange. Visible on both the dark and light themes without blending.
+const FILL = "rgba(217,119,87,0.22)";
+const FILL_NONE = "rgba(217,119,87,0)";
 
 /**
  * Replaces the native arrow/hand with a round dot and a trailing ring.
@@ -79,11 +82,11 @@ export function CustomCursor() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-0 z-100 mix-blend-difference"
+      className="pointer-events-none fixed inset-0 z-100"
     >
       {/* Trailing ring */}
       <motion.div
-        className="absolute left-0 top-0 rounded-full border border-white"
+        className="absolute left-0 top-0 rounded-full border-[1.5px] border-[#d97757]"
         style={{
           x: reducedMotion ? x : ringX,
           y: reducedMotion ? y : ringY,
@@ -98,15 +101,13 @@ export function CustomCursor() {
           scaleX: variant === "text" ? 0.12 : ringScale,
           scaleY: variant === "text" ? 0.9 : ringScale,
           backgroundColor:
-            variant === "default"
-              ? "rgba(255,255,255,0)"
-              : "rgba(255,255,255,0.22)",
+            variant === "default" ? FILL_NONE : FILL,
         }}
         transition={{ type: "spring", stiffness: 300, damping: 24 }}
       />
       {/* Dot that sits exactly on the pointer */}
       <motion.div
-        className="absolute left-0 top-0 rounded-full bg-white"
+        className="absolute left-0 top-0 rounded-full bg-[#d97757]"
         style={{
           x,
           y,
@@ -120,7 +121,10 @@ export function CustomCursor() {
           scale: variant === "interactive" ? 0.5 : 1,
         }}
         transition={{ duration: 0.15 }}
-      />
+      >
+        {/* Ping: a copy of the dot that repeatedly expands and fades. */}
+        <span className="absolute inset-0 rounded-full bg-[#d97757] opacity-75 motion-safe:animate-ping" />
+      </motion.div>
     </div>
   );
 }

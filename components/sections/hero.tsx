@@ -176,10 +176,13 @@ export function Hero() {
           className="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-line lg:col-span-2 lg:grid-cols-4"
         >
           {stats.map((stat) => (
-            <div key={stat.label} className="bg-surface/80 px-5 py-6">
+            <div
+              key={stat.label}
+              className="group bg-surface/80 px-5 py-6 transition-colors duration-300 hover:bg-[color-mix(in_srgb,var(--accent)_14%,var(--surface))]"
+            >
               <dt className="sr-only">{stat.label}</dt>
               <dd>
-                <span className="block font-display text-3xl font-semibold sm:text-4xl">
+                <span className="block font-display text-3xl font-semibold transition-colors duration-300 group-hover:text-accent sm:text-4xl">
                   {typeof stat.value === "number" ? (
                     <CountUp value={stat.value} />
                   ) : (
@@ -191,7 +194,7 @@ export function Hero() {
                 </span>
                 <span
                   aria-hidden
-                  className="mt-1 block font-mono text-xs text-muted"
+                  className="mt-1 block font-mono text-xs text-muted transition-colors duration-300 group-hover:text-fg"
                 >
                   {stat.label}
                 </span>

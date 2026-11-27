@@ -19,7 +19,7 @@ export function Skills() {
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="scroll-mt-20 py-24"
+      className="scroll-mt-16 py-12 sm:py-14"
     >
       <div className="container-page">
         <SectionHeading
