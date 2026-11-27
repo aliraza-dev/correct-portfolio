@@ -2,7 +2,7 @@ import type { Project } from "@/types";
 
 export const projects: Project[] = [
   {
-    title: "Enterprise Telecom Portals",
+    title: "Salam Telecom",
     period: "Feb 2024 – Present",
     tagline: "B2B, B2C and internal HR web applications",
     description:
