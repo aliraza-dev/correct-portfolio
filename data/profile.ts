@@ -16,13 +16,13 @@ export const profile = {
     "Cloud & DevOps Practitioner",
   ],
   tagline:
-    "I architect and ship scalable full-stack applications with NestJS, React and cloud infrastructure on AWS and GCP.",
+    "I design and ship full-stack applications with NestJS, React and cloud infrastructure on GCP and AWS, and build AI features with Gemini.",
   summary: [
-    "Managing Consultant and Digital Architect with over 8 years of experience architecting and deploying scalable full-stack applications using NestJS, React, and robust cloud infrastructure on AWS and GCP.",
-    "I have a track record of spearheading full-lifecycle development, directing concurrent enterprise projects, and modernizing system architecture with advanced observability tools. I work in Agile teams, build CI/CD pipelines, and align technical solutions with business objectives.",
+    "Managing Consultant and Digital Architect with 10+ years of experience designing and deploying full-stack applications with NestJS, React and cloud infrastructure on GCP and AWS.",
+    "I lead full-lifecycle delivery across concurrent enterprise projects, build AI features with Gemini, and modernize systems with observability and CI/CD. I am experienced in Agile delivery and in aligning technical solutions with business goals.",
   ],
   metaDescription:
-    "Ali Raza — Managing Consultant and Digital Architect with 8+ years building scalable full-stack applications with NestJS, React, AWS and GCP.",
+    "Ali Raza — Managing Consultant and Digital Architect with 10+ years building full-stack applications with NestJS, React, GCP and AWS.",
 } as const;
 
 export const navItems: NavItem[] = [
@@ -34,7 +34,7 @@ export const navItems: NavItem[] = [
 ];
 
 export const stats: Stat[] = [
-  { value: 8, suffix: "+", label: "Years of experience" },
+  { value: 10, suffix: "+", label: "Years of experience" },
   { value: 8, label: "Concurrent projects led" },
   { value: 5, label: "Companies" },
   { value: "AWS", label: "Certified Developer" },
@@ -44,17 +44,17 @@ export const focusAreas: Focus[] = [
   {
     icon: "layers",
     title: "Full-stack architecture",
-    text: "B2B, B2C and internal portals built end to end with Nest.js, React and Next.js, from data model and auth layers to the UI.",
+    text: "B2B, B2C, dealer and internal portals built end to end with NestJS, React and Next.js, from data model and auth layers to the UI.",
   },
   {
     icon: "cloud",
-    title: "Cloud & DevOps",
-    text: "AWS and GCP workloads on Lambda, EC2, GKE and Cloud Run, containerized with Docker and Kubernetes and released through CI/CD.",
+    title: "Cloud, DevOps & observability",
+    text: "GCP and AWS workloads on GKE and Cloud Run, shipped through GitLab CI and ArgoCD, with logs, metrics and traces in one place.",
   },
   {
-    icon: "activity",
-    title: "Observability",
-    text: "Monitoring pipelines with native GCP tooling, Prometheus, Grafana and OpenTelemetry that shorten fault resolution times.",
+    icon: "sparkles",
+    title: "AI features",
+    text: "Customer-facing chatbots on Gemini and Vertex AI, with the prompts and guardrails that keep conversations on topic.",
   },
   {
     icon: "users",

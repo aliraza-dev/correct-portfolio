@@ -5,6 +5,7 @@ export const credentials: Credential[] = [
     kind: "certification",
     title: "AWS Certified Developer – Associate",
     issuer: "Amazon Web Services",
+    note: "2023",
   },
   {
     kind: "certification",
@@ -15,7 +16,7 @@ export const credentials: Credential[] = [
   {
     kind: "education",
     title: "MS Software Engineering",
-    issuer: "FAST – NUCES",
+    issuer: "FAST-NUCES, Islamabad",
     note: "2016 – 2019",
   },
 ];

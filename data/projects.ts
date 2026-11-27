@@ -3,34 +3,27 @@ import type { Project } from "@/types";
 export const projects: Project[] = [
   {
     title: "Salam Telecom",
-    period: "Feb 2024 – Present",
-    tagline: "B2B, B2C and internal HR web applications",
+    context: "Feb 2024 – Present",
+    tagline: "B2B, B2C, dealer and internal HR web applications",
     description:
-      "Architecting portals that let businesses manage subscribers, activate SIMs and generate leads on scalable cloud infrastructure.",
-    stack: ["Nest.js", "React.js", "Tailwind CSS", "GCP", "GKE"],
+      "Designing portals that businesses use to manage subscribers, activate SIMs and generate leads, and that dealers use to onboard customers.",
+    stack: ["NestJS", "React", "Tailwind CSS", "GCP", "GKE"],
   },
   {
-    title: "Numuworld",
-    period: "Jul 2022 – Dec 2023",
-    tagline: "Social media influencer marketing tool",
+    title: "Telecom Customer Chatbot",
+    context: "Systems Limited",
+    tagline: "Gemini 3.5 Flash chatbot for a telecom operator",
     description:
-      "Leveraged Redis on AWS with multiple worker nodes to consume high-throughput requests and process database transactions via Node.js events.",
-    stack: ["Node.js", "Redis", "BullMQ", "AWS", "React.js"],
+      "Lets customers sign up, get plan suggestions, buy plans and view their details. Built on a NestJS backend that pulls live data from existing APIs, with prompts and guardrails that keep conversations on topic.",
+    stack: ["Gemini", "NestJS", "Prompt engineering", "LLM guardrails"],
   },
   {
-    title: "OrderGenie",
-    period: "Mar 2021 – May 2021",
-    tagline: "Automated inventory purchasing",
+    title: "PilateWorks",
+    context: "KNKIT",
+    tagline: "Pilates session booking platform",
     description:
-      "Engineered an automated web-crawler system that purchases inventory, using CloudWatch, Lambda and Laravel to trigger timed purchasing events on host websites.",
-    stack: ["Laravel", "AWS Lambda", "CloudWatch"],
-  },
-  {
-    title: "Enepath",
-    period: "Oct 2020 – Jan 2021",
-    tagline: "Real-time file-based communication",
-    description:
-      "Built a real-time, file-based communication system using Node, React, Socket.io, iNotify and Chokidar.",
-    stack: ["Node.js", "React.js", "Socket.io", "iNotify", "Chokidar"],
+      "Built end to end: clients book Pilates sessions with their instructors, with calendar sync, reminders, payments and class credits.",
+    stack: ["React", "Node.js", "Express"],
+    link: { label: "pilates.com.sg", href: "https://pilates.com.sg" },
   },
 ];

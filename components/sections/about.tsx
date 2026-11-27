@@ -1,4 +1,4 @@
-import { Activity, Cloud, Layers, Users } from "lucide-react";
+import { Cloud, Layers, Sparkles, Users } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
@@ -8,7 +8,7 @@ import type { Focus } from "@/types";
 const icons: Record<Focus["icon"], typeof Layers> = {
   layers: Layers,
   cloud: Cloud,
-  activity: Activity,
+  sparkles: Sparkles,
   users: Users,
 };
 

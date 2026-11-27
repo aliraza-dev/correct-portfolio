@@ -59,7 +59,7 @@ const personJsonLd = {
     addressLocality: "Islamabad",
     addressCountry: "PK",
   },
-  alumniOf: { "@type": "CollegeOrUniversity", name: "FAST – NUCES" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "FAST-NUCES" },
   sameAs: [profile.linkedin, profile.github],
 };
 

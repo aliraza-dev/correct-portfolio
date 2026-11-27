@@ -30,13 +30,11 @@ export function Skills() {
           intro="From API design to cluster operations: the tools I use to build, ship and observe production systems."
         />
 
-        <div className="grid gap-4 md:grid-cols-2">
-          {skillGroups.map((group, i) => (
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {skillGroups.map((group) => (
             <motion.div
               key={group.title}
-              className={`rounded-card border border-line bg-surface p-6 ${
-                i === 1 ? "md:row-span-2" : ""
-              }`}
+              className="rounded-card border border-line bg-surface p-6"
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}

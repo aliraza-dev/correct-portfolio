@@ -11,7 +11,7 @@ export type Stat = {
 };
 
 export type Focus = {
-  icon: "layers" | "cloud" | "activity" | "users";
+  icon: "layers" | "cloud" | "sparkles" | "users";
   title: string;
   text: string;
 };
@@ -36,10 +36,12 @@ export type Experience = {
 
 export type Project = {
   title: string;
-  period: string;
+  /** Dates or the employer the project was built at. */
+  context: string;
   tagline: string;
   description: string;
   stack: string[];
+  link?: { label: string; href: string };
 };
 
 export type Credential = {
