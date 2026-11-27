@@ -1,39 +1,93 @@
-import type { Metadata } from "next";
-import { Nunito } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import type { ReactNode } from "react";
+import { Footer } from "@/components/layout/footer";
+import { Navbar } from "@/components/layout/navbar";
+import { Providers } from "@/components/providers";
+import { CustomCursor } from "@/components/ui/custom-cursor";
+import { profile, siteUrl } from "@/data/profile";
 import "./globals.css";
-import Navbar from "./components/navbar";
-import Footer from "./components/footer";
 
-// const inter = Inter({ subsets: ["latin"] });
-const nunito = Nunito({ subsets: ["latin"], display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+});
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+});
+
+const title = `${profile.name} — Managing Consultant & Digital Architect`;
 
 export const metadata: Metadata = {
-  title: "Ali Raza - Fullstack developer",
-  description: `Hey, I am a highly skilled Full-stack developer with an impressive track record spanning over eight years. Throughout my career, I have honed my expertise across various frameworks and programming languages, with a strong focus on MERN, Nextjs, and Laravel. Additionally, I have gained valuable experience working with PERL and raw PostgreSQL.
-
-Driven by a passion for continuous growth, I delved into the realm of AWS to acquire practical knowledge of DevOps. This hands-on experience has equipped me with the ability to effectively leverage cloud services and infrastructure for seamless application deployment.
-
-In my pursuit of delivering exceptional results, I have mastered the utilization of JIRA for efficient team management and streamlined feature execution. By proactively monitoring deadlines and maintaining strong client relationships, I ensure the smooth delivery of high-quality products without causing any inconvenience.
-
-With a proven ability to thrive in fast-paced environments, I bring a combination of technical expertise, adaptability, and a results-oriented mindset to every project.`,
+  metadataBase: new URL(siteUrl),
+  title,
+  description: profile.metaDescription,
+  alternates: { canonical: "/" },
+  authors: [{ name: profile.name, url: siteUrl }],
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: profile.name,
+    title,
+    description: profile.metaDescription,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: profile.metaDescription,
+  },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en">
-      <body className={nunito.className}>
-        <div className="h-screen w-full container-snap">
-          <Navbar />
-          <main className="min-h-screen py-8 mt-4 2xl:w-4/5 m-auto">
-            {children}
-          </main>
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#07090d" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f8fa" },
+  ],
+};
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  url: siteUrl,
+  jobTitle: "Managing Consultant",
+  worksFor: { "@type": "Organization", name: "Systems Limited" },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Islamabad",
+    addressCountry: "PK",
+  },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "FAST-NUCES" },
+  sameAs: [profile.linkedin, profile.github],
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    // next-themes sets the theme class on <html> before hydration.
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        <Providers>
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-60 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2"
+          >
+            Skip to content
+          </a>
+          <Navbar />
+          <main id="main">{children}</main>
           <Footer />
-        </div>
+          <CustomCursor />
+        </Providers>
       </body>
     </html>
   );
